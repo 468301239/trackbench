@@ -1,0 +1,34 @@
+{
+    "description": "Radar + IR fusion MOT data generation — PSR (3D range/az/el) + IRST (bearing-only), crossing pair on rural terrain, clear weather. Produces per-sensor detections + ground truth for MOT benchmarks.",
+
+    "sensors": ["PSR/default_PSR", "IRST/default_IRST"],
+    "_sensors_note": "PSR = S-band rotator with 3D measurements; IRST = 360° IR bearing-only (az/el). Both mounted on the tower platform. Sensor indices assigned in order: PSR=1, IRST=2.",
+
+    "targets": "crossing_pair/default_crossing_pair",
+    "_targets_note": "Two targets crossing at the same altitude — a standard track-swap stressor.",
+
+    "terrain": "rural/default_rural",
+
+    "trackers": ["GNN/default_GNN"],
+    "_trackers_note": "Tracker is built but not the primary artifact — MOT export runs BEFORE tracking and captures raw detections + truth.",
+
+    "compare_trackers": [],
+
+    "degradation": {
+        "terrain_occlusion": true,
+        "horizon_masking":   true,
+        "ground_clutter":    true,
+        "doppler_fade":      true,
+        "weather":           "none"
+    },
+
+    "cache": { "use_cached_detections": false, "save_detections": true },
+    "platforms": {},
+    "output": {
+        "show_visuals":     false,
+        "animate_visuals":  false,
+        "save_results":     false,
+        "print_diagnostics": false,
+        "results_directory": "results"
+    }
+}
